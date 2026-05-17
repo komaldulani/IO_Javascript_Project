@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .button {
+    width: 100px;
+    height: 40px;
+    font-size: 16px;
+    margin: 10px;
+    align-items: center;
+  }
+  .content {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.438);
+      padding: 10px;
+      align-items: center;
+    }
+    .bg-color {
+  background-color:rgb(206, 206, 243);
+}
+
+.p{
+    background: rgba(255, 255, 255, 0.438);
+}
+</style>
+</head>
+<body>
+    <div class="content">
+
+        <p> Click Rotate Button the colors get rotated clockwise</p>
+        <p> Click Red Button the colors get changed to Red</p>
+        <p> Click Green Button the colors get changed to Green</p>
+        <p> Click Yellow Button the colors get changed to Yellow</p>
+<button id="BTN1" class="button" style="background-color: red;">Red</button>
+<button id="BTN2" class="button" style="background-color: yellow;">Yellow</button>
+<button id="BTN3" class="button" style="background-color: green;">Green</button>
+<button id="rotateBtn" class="button">Rotate</button>
+
+<script>
+  const colors = ['red', 'green', 'yellow'];
+  let currentIndex = 0;
+
+  document.getElementById('BTN1').addEventListener('click', () => {
+    currentIndex = 0;
+    changeColor();
+  });
+
+  document.getElementById('BTN2').addEventListener('click', () => {
+    currentIndex = 1;
+    changeColor();
+  });
+
+  document.getElementById('BTN3').addEventListener('click', () => {
+    currentIndex = 2;
+    changeColor();
+  });
+
+  document.getElementById('rotateBtn').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % 3;
+    changeColor();
+  });
+
+  function changeColor() {
+    document.getElementById('BTN1').style.backgroundColor = colors[currentIndex];
+    document.getElementById('BTN2').style.backgroundColor = colors[(currentIndex + 1) % 3];
+    document.getElementById('BTN3').style.backgroundColor = colors[(currentIndex + 2) % 3];
+  }
+
+  window.addEventListener("load", () => {
+        document.body.classList.add("bg-color");
+        });
+    </script>
+       </div>
+
+
+</body>
+</html>

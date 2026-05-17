@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+      .content {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.438);
+      padding: 10px;
+    }
+
+
+    .bg-color {
+  background-color:rgb(206, 206, 243);
+}
+  
+  table {
+    border-collapse: collapse;
+  }
+
+  table, th, td {
+    border: 1px solid black;
+  }
+
+  th, td {
+    padding: 10px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+  .error {
+    background-color: red;
+  }
+</style>
+</head>
+<body>
+    <div class="content">
+<h2>Input Validation</h2>
+<div>
+  Min: <input type="text" id="minInput" /><br>
+  Max: <input type="text" id="maxInput" /><br>
+  Mul: <input type="text" id="mulInput" /><br>
+  <button id="validateButton">Validate</button>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Min</th>
+      <th>Max</th>
+      <th>Mul</th>
+      <th>Test Condition</th>
+    </tr>
+  </thead>
+  <tbody id="outputTable">
+  </tbody>
+</table>
+
+<script>
+document.getElementById("validateButton").addEventListener("click", function () {
+  const min = parseFloat(document.getElementById("minInput").value);
+  const max = parseFloat(document.getElementById("maxInput").value);
+  const mul = parseFloat(document.getElementById("mulInput").value);
+
+  const outputTable = document.getElementById("outputTable");
+  const newRow = outputTable.insertRow(-1);
+
+  const minCell = newRow.insertCell(0);
+  const maxCell = newRow.insertCell(1);
+  const mulCell = newRow.insertCell(2);
+  const conditionCell = newRow.insertCell(3);
+
+  minCell.innerHTML = min;
+  maxCell.innerHTML = max;
+  mulCell.innerHTML = mul;
+
+  let conditions = [];
+  let regex = /^[a-zA-Z]+$/; 
+
+  if (min % mul !== 0 || max % mul !== 0) {
+    conditions.push("Mul should be a factor of Min & Max");
+    minCell.classList.add("error");
+    maxCell.classList.add("error");
+    mulCell.classList.add("error");
+  }
+
+  if (min >= max) {
+    conditions.push("Min should be less than Max");
+    mullCell.classList.add("error");
+  }
+
+  if (mul < max) {
+    conditions.push(" A - false Max is not  divisible  by Mul");
+    mulCell.classList.add("error");
+  }
+
+  if (mul <= min) {
+    conditions.push("Mul should be less than or equal to Min");
+    mulCell.classList.add("error");
+  }
+
+  if (conditions.length === 0) {
+    conditions.push("All conditions are true");
+  }
+
+
+  
+
+
+  if (isregex (min) || isregex (max) || isregex (mul)) {
+    conditions.push("Incorrect input");
+        Condition = "Incorrect input";
+    }
+
+  conditionCell.innerHTML = conditions.join("<br>");
+
+});
+window.addEventListener("load", () => {
+        document.body.classList.add("bg-color");
+        });
+    </script>
+       </div>
+
+</body>
+</html>

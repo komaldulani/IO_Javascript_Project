@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+         .content {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.438);
+      padding: 10px;
+    }
+       .bg-color {
+     background-color:rgb(206, 206, 243);
+       }
+       .button {
+            width: 80px;
+            height: 50px;
+            font-size: 15px;
+            margin: 15px;
+            align-items: center;
+            justify-content: center;
+            top: 50%;
+            right: 50%;
+            
+            
+        }
+
+       
+    </style>
+</head>
+<body>
+    <div class="content">
+    <button class="button" id="redButton">Red</button>
+    <button class="button" id="greenButton">Green</button>
+    <button class="button" id="yellowButton">Yellow</button>
+   
+
+    <script>
+        // Get references to the buttons
+        const redButton = document.getElementById('redButton');
+        const greenButton = document.getElementById('greenButton');
+        const yellowButton = document.getElementById('yellowButton');
+        const rotateClockwise = document.getElementById('rotateClockwise');
+
+        // Add click event listeners to each button
+        redButton.addEventListener('click', () => changeColor('red'));
+        greenButton.addEventListener('click', () => changeColor('green'));
+        yellowButton.addEventListener('click', () => changeColor('yellow'));
+
+
+
+        rotateClockwise.addEventListener('click', function onClick() {
+            const btnColors = [];
+            const redBtn2Color = redButton.style.backgroundColor; 
+            const yellowBtn2Color = yellowButton.style.backgroundColor;
+            const greenBtn2Color = greenButton.style.backgroundColor; 
+            btnColors.push(greenBtn2Color,redBtn2Color,yellowBtn2Color);
+
+            redButton.style.backgroundColor = btnColors[0];
+            yellowButton.style.backgroundColor = btnColors[1];
+            greenButton.style.backgroundColor = btnColors[2];
+
+        });
+
+        // Function to change the color of the button based on its name
+        function changeColor(color) {
+            switch (color) {
+                case 'red':
+                    redButton.style.backgroundColor = 'red';
+                    greenButton.style.backgroundColor = 'red';
+                    yellowButton.style.backgroundColor = 'red';
+                    break;
+                case 'green':
+                    redButton.style.backgroundColor = 'green';
+                    greenButton.style.backgroundColor = 'green';
+                    yellowButton.style.backgroundColor = 'green';
+                  
+                    break;
+                case 'yellow':
+                redButton.style.backgroundColor = 'yellow';
+                    greenButton.style.backgroundColor = 'yellow';
+                    yellowButton.style.backgroundColor = 'yellow';
+                    break;
+                default:
+                    break;
+            }
+        }
+window.addEventListener("load", () => {
+        document.body.classList.add("bg-color");
+        });
+    </script>
+       </div>
+
+   
+</body>
+</html>
+
+
+
+
+
+
+
